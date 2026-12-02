@@ -425,7 +425,7 @@ function bys_report_html(array $r, string $ref): string
 
     $c = is_array($r['costs'] ?? null) ? $r['costs'] : [];
     $h = '<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-        . '<title>Before You Sign report ' . $e($ref) . '</title><style>'
+        . '<title>Clear to Sign report ' . $e($ref) . '</title><style>'
         . 'body{font-family:Arial,Helvetica,sans-serif;color:#1a1c24;max-width:820px;margin:0 auto;padding:20px;line-height:1.45;font-size:16px}'
         . 'h1{color:#1500FE;font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:26px 0 8px;border-bottom:1px solid #dadce3;padding-bottom:4px}'
         . '.muted{color:#555;font-size:14px}.box{background:#eef0fb;border-radius:8px;padding:12px 14px;margin:12px 0}'
@@ -433,7 +433,7 @@ function bys_report_html(array $r, string $ref): string
         . '.where{color:#555;font-size:14px}.ask{font-style:italic}table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}'
         . 'th,td{border:1px solid #dadce3;padding:6px;text-align:left;vertical-align:top}th{background:#eef0fb}'
         . '</style></head><body>';
-    $h .= '<h1>Before You Sign – full report</h1>';
+    $h .= '<h1>Clear to Sign – full report</h1>';
     $h .= '<div class="muted">' . $e(trim(($r['community'] ?? '') . ' · Site ' . ($r['site'] ?? ''), ' ·')) . ' · Reference ' . $e($ref)
         . (!empty($r['_prompt_version']) ? ' · checker ' . $e($r['_prompt_version']) : '') . '</div>';
     $h .= '<div class="box"><b>Overall: ' . $e($r['overall_rating'] ?? '') . '</b> — ' . $e($r['overall_reason'] ?? '')

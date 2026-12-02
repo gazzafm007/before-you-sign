@@ -219,7 +219,7 @@ function bys_send_buyer_email(string $ref, array $meta, ?string $reportHtml): bo
         '',
     ];
     if ($reportHtml !== null) {
-        $lines[] = 'Your full Before You Sign report is attached. Open it in your web browser or email app.';
+        $lines[] = 'Your full Clear to Sign report is attached. Open it in your web browser or email app.';
         $lines[] = 'It is an automated first check; your adviser will go through it with you.';
         $lines[] = '';
     }
@@ -308,7 +308,7 @@ function bys_send_request_email(string $ref, array $meta, array $pay, string $di
         }
     }
     $lines[] = '';
-    $lines[] = 'Received from the Before You Sign ' . (($meta['source'] ?? '') === 'website' ? 'website' : 'app')
+    $lines[] = 'Received from the Clear to Sign ' . (($meta['source'] ?? '') === 'website' ? 'website' : 'app')
         . ' on ' . ($meta['received_at'] ?? date('c')) . '.';
     $body = implode("\r\n", $lines);
     $subject = 'Pre-purchase review request ' . $ref . ' – ' . $clean($meta['title'] ?? '');
@@ -334,7 +334,7 @@ function bys_send_request_email(string $ref, array $meta, array $pay, string $di
 function bys_php_mail(string $to, string $subject, string $body, array $files, string $replyTo): bool
 {
     $from = bys_config()['mail_from'];
-    $headers = ['From: Before You Sign <' . $from . '>', 'MIME-Version: 1.0'];
+    $headers = ['From: Clear to Sign by ARPRA <' . $from . '>', 'MIME-Version: 1.0'];
     if ($replyTo !== '') {
         $headers[] = 'Reply-To: ' . $replyTo;
     }
